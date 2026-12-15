@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1c2a3a;--secondary:#47566d;--blue:#144b91;--line:#d9e2ef}
+body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:48px 24px}
+header{margin-bottom:28px}header p{max-width:670px}
+.eyebrow{color:var(--blue);font-size:.78rem;font-weight:750;letter-spacing:.09em}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:8px 0 12px}
+h2{font-size:1.25rem;margin:0 0 8px}
+p{margin:0 0 13px;color:var(--secondary)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px}
+.card{padding:23px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.benchmark{margin-top:18px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:9px 13px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#f5f9ff;color:var(--blue)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,textarea:focus-visible{outline:3px solid #618ee0;outline-offset:2px}
+label{display:block;font-weight:700;margin-bottom:7px}
+textarea{display:block;width:100%;padding:12px;border:1px solid #aebdd1;border-radius:8px;background:#fcfdff;color:var(--ink);font: .9rem/1.45 ui-monospace,monospace;resize:vertical}
+.hint{font-size:.88rem;margin-top:10px}
+.decision{font-size:1.1rem;font-weight:750}
+.decision.flag{color:#a23419}.decision.ok{color:#156345}
+dl{margin:8px 0 14px} dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}dd{font-weight:700;margin:0}
+#error{margin-top:12px;color:#a23419}
+.benchmark strong{color:#163e78;font-size:1.4rem}
+@media(max-width:720px){main{padding:28px 14px}.layout{grid-template-columns:1fr}.card{padding:17px}}
+
+.batch-card{margin-top:18px}.sample-link{display:inline-block;color:var(--blue);font-weight:650;margin-bottom:12px}.batch-card form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.batch-card form label{width:100%;margin:0}.batch-card input{font:inherit;max-width:100%}.report-link{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:9px 13px;font-weight:650;text-decoration:none}.report-link:focus-visible,.sample-link:focus-visible{outline:3px solid #618ee0;outline-offset:2px}

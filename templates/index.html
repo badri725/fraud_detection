@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Fraud Detection | Local demo</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<script src="{{ url_for('static', filename='batch.js') }}" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">MODEL DEMO · LOCAL DEMO</span>
+    <h1>Online Fraud Detection</h1>
+    <p>Load a sample transaction and see whether the model flags it for review. The prediction runs on this computer.</p>
+  </header>
+  <div class="layout">
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">Score a transaction</h2>
+      <p>Use a synthetic example or paste a JSON object with the 30 model features. Never enter card numbers or customer details.</p>
+      <form id="predict-form">
+        <div class="buttons">
+          <button type="button" id="load-low" class="secondary">Load low-score example</button>
+          <button type="button" id="load-high" class="secondary">Load high-score example</button>
+        </div>
+        <label for="payload">Transaction features (JSON)</label>
+        <textarea id="payload" rows="10" required spellcheck="false" maxlength="8192" aria-describedby="feature-hint" placeholder='Load an example to see all 30 fields.'></textarea>
+        <p class="hint" id="feature-hint">Time, Amount, and the anonymized features V1 to V28.</p>
+        <button type="submit" id="submit">Run prediction</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <noscript><p>Enable JavaScript to use the form, or send JSON to <code>/api/predict</code>.</p></noscript>
+    </section>
+    <div>
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Prediction</h2>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <p id="decision" class="decision">No prediction yet</p>
+          <dl id="numbers" hidden>
+            <div><dt>Model score</dt><dd id="score"></dd></div>
+            <div><dt>Review cutoff</dt><dd id="cutoff"></dd></div>
+          </dl>
+        </div>
+        <p class="hint">Scores at or above {{ "%.4f"|format(threshold) }} are flagged. A flag is not proof of fraud. The score is not a calibrated probability.</p>
+      </section>
+      <section class="card benchmark" aria-labelledby="benchmark-title">
+        <h2 id="benchmark-title">Held-out benchmark</h2>
+        <p><strong>76 of 95</strong> frauds caught</p>
+        <p>19 missed · 21 false alarms</p>
+        <p class="hint">Based on the ULB benchmark, not current transaction data. This is not a live payment screening tool.</p>
+      </section>
+    </div>
+  </div>
+  <section class="card batch-card" aria-labelledby="batch-title">
+    <h2 id="batch-title">Upload a transaction CSV</h2>
+    <p>Score many transactions at once, then download a row-by-row CSV report.</p>
+    <p><b>Required:</b> Time, Amount and V1 through V28 from the same feature format as the training data. An optional Class column (0 or 1) adds a breakdown of true and false alerts. Other columns are ignored.</p>
+    <p class="hint">UTF-8 CSV only, up to 160 MiB and 300,000 records. Do not include card numbers or personal details. Your file is processed on this computer.</p>
+    <a class="sample-link" href="{{ url_for('csv_template') }}" download>Download sample CSV</a>
+    <form id="csv-form">
+      <label for="csv-file">Choose a CSV file</label>
+      <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+      <button type="submit" id="csv-submit">Run CSV predictions</button>
+    </form>
+    <p id="csv-status" class="hint" role="status" aria-live="polite"></p>
+    <div id="csv-results" hidden>
+      <p id="csv-counts"></p>
+      <p id="csv-performance" class="hint" hidden></p>
+      <a id="csv-download" class="report-link" download="fraud-predictions.csv">Download prediction report</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

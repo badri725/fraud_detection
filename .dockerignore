@@ -1,0 +1,15 @@
+*
+!Dockerfile
+!requirements-app.txt
+!app.py
+!predictor.py
+!batch.py
+!model/
+!model/logistic-regression.json
+!examples/
+!examples/*.json
+!static/
+!static/*.css
+!static/*.js
+!templates/
+!templates/*.html

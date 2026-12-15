@@ -1,0 +1,11 @@
+ONLINE FRAUD DETECTION | QUICK START
+
+Open a terminal in the project folder. See README.md for Windows, macOS, and Linux commands.
+
+With the app running, open http://127.0.0.1:8000.
+Click Load high-score example, then Run prediction to see Flag for review.
+To try batch scoring, download the sample CSV under Upload a transaction CSV.
+Choose that file, run CSV predictions, then download the report.
+
+The app uses its bundled model and needs no dataset download to start.
+Do not use payment-card numbers or personal information.
